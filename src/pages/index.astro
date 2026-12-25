@@ -1,59 +1,233 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, SITE.homeLimits.latestPosts);
+
+const recommendations = (await getCollection('recommendations'))
+  .sort((a, b) => b.data.addedDate.valueOf() - a.data.addedDate.valueOf())
+  .slice(0, SITE.homeLimits.latestRecommendations);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout
+  title={`${SITE.title} — ${SITE.tagline}`}
+  titleEn={`${SITE.title} — ${SITE.tagline}`}
+>
+  <section class="hero">
+    <p class="kicker">Quality · Reliability · Incident Management</p>
+    <h1
+      data-i18n-pl="Odporność systemów zaczyna się tam, gdzie kończy się sam kod."
+      data-i18n-en="System resilience begins where the code itself ends."
+    >
+      Odporność systemów zaczyna się tam, gdzie kończy się sam kod.
+    </h1>
+    <p
+      class="lead"
+      data-i18n-pl={SITE.description}
+      data-i18n-en={SITE.descriptionEn}
+    >
+      {SITE.description}
+    </p>
+  </section>
+
+  <section class="grid">
+    <div>
+      <div class="section-head">
+        <h2 data-i18n-pl="Najnowsze artykuły" data-i18n-en="Latest articles">
+          Najnowsze artykuły
+        </h2>
+        <a href="/posts" data-i18n-pl="Wszystkie →" data-i18n-en="All →">Wszystkie →</a>
+      </div>
+      {posts.map((post) => (
+        <article class="card">
+          {post.data.coverImage && (
+            <a href={`/posts/${post.id}/`} class="card-media">
+              <img
+                src={post.data.coverImage}
+                alt={post.data.coverAlt || post.data.title}
+                loading="lazy"
+              />
+            </a>
+          )}
+          <div class="card-body">
+            <div class="meta-row">
+              <time>{post.data.pubDate.toISOString().slice(0, 10)}</time>
+              <span class="lang-badge">{post.data.lang.toUpperCase()}</span>
+            </div>
+            <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+            <p>{post.data.summary}</p>
+            {post.data.tags.length > 0 && (
+              <div class="tags">
+                {post.data.tags.map((tag) => (
+                  <a class="tag" href={`/posts?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div>
+      <div class="section-head">
+        <h2 data-i18n-pl="Polecajki" data-i18n-en="Recommendations">Polecajki</h2>
+        <a href="/recommendations" data-i18n-pl="Wszystkie →" data-i18n-en="All →">Wszystkie →</a>
+      </div>
+      {recommendations.length === 0 ? (
+        <div class="empty-box" data-i18n-pl="Wkrótce pierwsze polecajki." data-i18n-en="Recommendations coming soon.">
+          Wkrótce pierwsze polecajki.
+        </div>
+      ) : (
+        recommendations.map((rec) => (
+          <article class="card">
+            {rec.data.image && (
+              <a href={rec.data.url} target="_blank" rel="noreferrer" class="card-media">
+                <img
+                  src={rec.data.image}
+                  alt={rec.data.imageAlt || rec.data.title}
+                  loading="lazy"
+                />
+              </a>
+            )}
+            <div class="card-body">
+              <div class="meta-row">
+                <span class="badge">{rec.data.kind}</span>
+                <span class="lang-badge">{rec.data.lang.toUpperCase()}</span>
+              </div>
+              <h3><a href={rec.data.url} target="_blank" rel="noreferrer">{rec.data.title}</a></h3>
+              <p>{rec.data.takeaway}</p>
+              {rec.data.tags.length > 0 && (
+                <div class="tags">
+                  {rec.data.tags.map((tag) => (
+                    <a class="tag" href={`/recommendations?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 20px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .kicker {
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .lead {
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 28px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .section-head a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .empty-box {
+    padding: 20px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    margin-bottom: 14px;
+  }
+  .card-media {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-body {
+    padding: 16px;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+  time,
+  .badge {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .lang-badge {
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+  }
+  .card h3 {
+    margin: 6px 0;
+    font-size: 1.05rem;
+  }
+  .card a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card a:hover {
+    color: var(--accent);
+  }
+  .card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 0.76rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent) !important;
+  }
+</style>
