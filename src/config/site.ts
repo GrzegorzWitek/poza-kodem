@@ -11,6 +11,10 @@ export const SITE = {
   links: {
     linkedin: 'https://www.linkedin.com/in/grzegorz-witek/',
     kraqa: 'https://www.meetup.com/kraqa-pl/',
+    contact: {
+      user: 'grz.witek',
+      domain: 'gmail.com',
+    },
   },
   homeLimits: {
     latestPosts: 3,

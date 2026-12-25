@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config/site';
 const year = new Date().getFullYear();
+const { user, domain } = SITE.links.contact;
 ---
 
 <footer class="site-footer">
@@ -11,6 +12,16 @@ const year = new Date().getFullYear();
     <div class="footer-links">
       <a href={SITE.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       <a href={SITE.links.kraqa} target="_blank" rel="noreferrer">KraQA</a>
+      <a
+        href="#"
+        class="email-link"
+        data-u={user}
+        data-d={domain}
+        aria-label="Kontakt e-mail"
+        title="Kliknij, aby otworzyć klienta poczty"
+      >
+        E-mail
+      </a>
       {SITE.features.rss && (
         <a href="/rss.xml" title="Kanał RSS">RSS</a>
       )}
@@ -31,6 +42,26 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  document.querySelectorAll('.email-link').forEach((link) => {
+    const u = link.getAttribute('data-u');
+    const d = link.getAttribute('data-d');
+    if (!u || !d) return;
+    const addr = `${u}@${d}`;
+    link.setAttribute('title', addr);
+
+    const reveal = (e) => {
+      e.preventDefault();
+      window.location.href = `mailto:${addr}`;
+    };
+
+    link.addEventListener('click', reveal);
+    link.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') reveal(e);
+    });
+  });
+</script>
 
 <style>
   .site-footer {
