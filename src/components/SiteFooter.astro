@@ -1,0 +1,80 @@
+---
+import { SITE } from '../config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>{SITE.title}</strong> · {SITE.author}
+    </div>
+    <div class="footer-links">
+      <a href={SITE.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={SITE.links.kraqa} target="_blank" rel="noreferrer">KraQA</a>
+      {SITE.features.rss && (
+        <a href="/rss.xml" title="Kanał RSS">RSS</a>
+      )}
+      {SITE.features.newsletterEnabled ? (
+        <a href="#newsletter">Newsletter</a>
+      ) : (
+        <button
+          type="button"
+          class="footer-btn muted"
+          disabled
+          title="Newsletter w przygotowaniu"
+          aria-disabled="true"
+        >
+          Newsletter
+        </button>
+      )}
+      <span>© {year}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 28px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .footer-btn {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+  .footer-btn.muted {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>

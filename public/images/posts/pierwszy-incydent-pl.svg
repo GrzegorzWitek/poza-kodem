@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#2b323d"/>
+  <path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420" stroke="#e2e8f0" stroke-opacity="0.06"/>
+  <circle cx="620" cy="180" r="140" fill="#e8a53d" fill-opacity="0.12"/>
+  <path d="M120 300L220 240L320 265L440 160L560 205L680 120" stroke="#e8a53d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="220" cy="240" r="6" fill="#e8a53d"/>
+  <circle cx="440" cy="160" r="6" fill="#e8a53d"/>
+  <circle cx="680" cy="120" r="8" fill="#e8a53d"/>
+  <text x="64" y="96" fill="#e8a53d" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="2">POZA-KODEM.PL · PL</text>
+  <text x="64" y="148" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="38" font-weight="700">Jakość i Incydenty</text>
+  <text x="64" y="190" fill="#b0bccd" font-family="system-ui, sans-serif" font-size="20">Odporność operacyjna · Obserwowalność</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#2b323d"/>
+  <path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420" stroke="#e2e8f0" stroke-opacity="0.06"/>
+  <circle cx="650" cy="120" r="130" fill="#e8a53d" fill-opacity="0.12"/>
+  <text x="64" y="105" fill="#e8a53d" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="2">POZA-KODEM.PL · COMING SOON</text>
+  <text x="64" y="185" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="44" font-weight="700">Official launch</text>
+  <text x="64" y="242" fill="#e8a53d" font-family="system-ui, sans-serif" font-size="36" font-weight="600">Launching around Jan 14</text>
+  <text x="64" y="305" fill="#b0bccd" font-family="system-ui, sans-serif" font-size="20">Quality · Observability · Reliability · Incidents</text>
+</svg>

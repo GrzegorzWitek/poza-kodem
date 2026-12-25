@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#323a46"/>
+  <path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420" stroke="#e2e8f0" stroke-opacity="0.06"/>
+  <circle cx="200" cy="280" r="150" fill="#e8a53d" fill-opacity="0.1"/>
+  <path d="M120 290L240 220L360 250L480 150L600 180L700 110" stroke="#e8a53d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="220" r="6" fill="#e8a53d"/>
+  <circle cx="480" cy="150" r="6" fill="#e8a53d"/>
+  <circle cx="700" cy="110" r="8" fill="#e8a53d"/>
+  <text x="64" y="96" fill="#e8a53d" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="2">POZA-KODEM.PL · EN</text>
+  <text x="64" y="148" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="38" font-weight="700">Beyond the Code</text>
+  <text x="64" y="190" fill="#b0bccd" font-family="system-ui, sans-serif" font-size="20">Quality · Observability · Reliability</text>
+</svg>
